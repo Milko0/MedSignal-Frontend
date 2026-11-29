@@ -63,7 +63,7 @@ MedSignal-Frontend/
 │       │   ├── profile/             # ProfileForm, PasswordForm, AlertSettingsCard, AccountCard
 │       │   ├── admin/               # AdminDialog, ConfirmDialog, JsonRecordDialog, UserFormDialog, ShortageFormDialog, AdminDocumentsPanel, PagerBar, FaersFilesTable, RunsTable
 │       │   └── charts/              # PlotlyChart, plotlyTheme, ReactionBars, TrendChart, DonutChart, AgeBarChart, Sparkline
-│       ├── composables/             # useDebouncedSearch.js, useAsyncState.js
+│       ├── composables/             # useDebouncedSearch.js
 │       └── styles/                  # tokens.css (colour, type, spacing, motion tokens), base.css
 └── tests/ {unit, components, helpers}   # Vitest + Vue Test Utils; helpers = fixtures, mock services, Pinia setup
 ```
