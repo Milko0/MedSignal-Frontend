@@ -5,8 +5,6 @@
 import { alertLabel, alertTone } from './alertTone'
 import { isInShortage, shortageLabel } from './shortageStatus'
 
-export const ALERT_TYPES = ['SHORTAGE', 'SIGNAL', 'LABEL', 'RECALL']
-
 // Filter chips of the cabinet. `types` are the alert types a row must have (any of them).
 export const FILTERS = [
   { key: 'ALL', label: 'All' },
@@ -32,11 +30,6 @@ export function alertsByRxcui(alerts) {
     byDrug.get(alert.rxcui).push(alert)
   }
   return byDrug
-}
-
-// rxcui -> the newest alert of that drug
-export function latestAlertByRxcui(alerts) {
-  return new Map([...alertsByRxcui(alerts)].map(([rxcui, list]) => [rxcui, list[0]]))
 }
 
 // What the status chip of a row says and in which colour.

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { alertsByRxcui, buildRows, FILTERS, latestAlertByRxcui, matchesFilter, rowStatus, sortAlerts } from '@/domain/rules/cabinet'
+import { alertsByRxcui, buildRows, FILTERS, matchesFilter, rowStatus, sortAlerts } from '@/domain/rules/cabinet'
 
 const alert = (id, type, rxcui, createdAt, message = `${type} ${id}`) => ({ id, type, rxcui, message, createdAt })
 const drug = (rxcui, name, shortageStatus = null, packagesInShortage = 0) => ({ rxcui, name, shortageStatus, packagesInShortage })
@@ -17,25 +17,6 @@ describe('sortAlerts', () => {
 
     expect(sortAlerts(list)[0].id).toBe('a')
     expect(sortAlerts(undefined)).toEqual([])
-  })
-})
-
-describe('latestAlertByRxcui', () => {
-  it('keeps the newest alert of each drug', () => {
-    const latest = latestAlertByRxcui([
-      alert('old', 'SIGNAL', '5640', '2026-11-01T00:00:00Z'),
-      alert('new', 'SHORTAGE', '5640', '2026-11-18T00:00:00Z'),
-      alert('other', 'RECALL', '161', '2026-11-05T00:00:00Z'),
-    ])
-
-    expect(latest.get('5640').id).toBe('new')
-    expect(latest.get('161').id).toBe('other')
-    expect(latest.has('999')).toBe(false)
-  })
-
-  it('is empty without alerts', () => {
-    expect(latestAlertByRxcui([]).size).toBe(0)
-    expect(latestAlertByRxcui(undefined).size).toBe(0)
   })
 })
 

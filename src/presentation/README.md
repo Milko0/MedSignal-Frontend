@@ -28,4 +28,4 @@ Vue views, layouts, components, router and styles for the 6 mock-up views.
 | `layouts/` | AppLayout (navbar), AuthLayout |
 | `components/` | common, drug, dashboard, signals, shortages, cabinet, profile, charts |
 | `router/` | routes (catch-all last), guards, titles |
-| `composables/` | useDebouncedSearch (300 ms, >= 2 characters, `flush()` for Enter), useAsyncState |
+| `composables/` | useDebouncedSearch (300 ms, >= 2 characters, `flush()` for Enter) |
